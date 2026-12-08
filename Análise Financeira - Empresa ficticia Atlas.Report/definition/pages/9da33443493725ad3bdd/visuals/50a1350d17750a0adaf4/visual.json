@@ -1,0 +1,175 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "50a1350d17750a0adaf4",
+  "position": {
+    "x": 10.291629675538953,
+    "y": 0,
+    "z": 0,
+    "height": 1080.62111593159,
+    "width": 1910.1264677800298,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "PERGUNTAS A SEREM RESPONDIDAS",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "32pt"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "center"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Desvio de OPEX (Custo vs. Orçamento):",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": " Qual é o desvio absoluto e percentual do Custo Operacional e CPV (realizado) em relação ao orçado no acumulado do ano (YTD)?",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Impacto na Rentabilidade:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": " Quais contas específicas (Folha de Pagamento, Impostos ou Custos de Materiais) tiveram o maior impacto positivo ou negativo na Margem Líquida da empresa neste exercício?",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Tendência e Estabilização de Gastos:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": " Como está a tendência de estabilização das Receitas versus Custos ao longo dos últimos 24 meses? Houve um declínio real nos gastos operacionais ao longo do tempo?",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sazonalidade do Fluxo de Caixa:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": " Existe um padrão de sazonalidade no faturamento e nas despesas (como picos de fechamento no último trimestre do ano) e como isso pressiona a liquidez mensal do negócio?",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Comparativo de Eficiência por Unidade:",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": " Como a operação da ",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": "Matriz - Curitiba",
+                    "textStyle": {
+                      "fontStyle": "italic",
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": " se compara à ",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": "Filial - São Paulo",
+                    "textStyle": {
+                      "fontStyle": "italic",
+                      "fontSize": "28pt"
+                    }
+                  },
+                  {
+                    "value": " em termos de rentabilidade bruta e cumprimento de suas metas orçamentárias?",
+                    "textStyle": {
+                      "fontSize": "28pt"
+                    }
+                  }
+                ],
+                "listType": "ordered"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

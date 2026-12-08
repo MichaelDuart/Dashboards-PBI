@@ -1,0 +1,58 @@
+table fOrcamento
+	lineageTag: 2837c88a-6478-49c9-921c-120893f29d3d
+
+	column Data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: cf906cf0-7a76-45f9-9213-02740d979d4c
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_Conta
+		dataType: int64
+		formatString: 0
+		lineageTag: 267d7a52-e9f8-4463-b66e-3e7ae04d2de3
+		summarizeBy: none
+		sourceColumn: ID_Conta
+
+		annotation SummarizationSetBy = Automatic
+
+	column ID_Unidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 76a07d2b-a3b0-4459-baa4-117b77e56ee5
+		summarizeBy: none
+		sourceColumn: ID_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Valor_Orcado
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: ba394c78-7045-4548-93cd-9b3e14eff90d
+		summarizeBy: sum
+		sourceColumn: Valor_Orcado
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	partition fOrcamento = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\micha\Downloads\Base_Financeira_Atlas.xlsx"), null, true),
+				    fOrcamento_Sheet = Fonte{[Item="fOrcamento",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(fOrcamento_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data", Int64.Type}, {"ID_Conta", Int64.Type}, {"ID_Unidade", Int64.Type}, {"Valor_Orcado", type number}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Análise Financeira - Empresa ficticia Atlas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "65d37476-4f1c-4021-9c45-fd23a3d42f30"
+  }
+}

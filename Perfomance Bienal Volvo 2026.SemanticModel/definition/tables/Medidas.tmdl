@@ -1,0 +1,168 @@
+table Medidas
+	lineageTag: 1c165ce0-f16b-4b4d-a79c-03acaddd1c99
+
+	measure 'OTIF Média' = AVERAGE(SerieTemporal[OTIF_%])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 267caf86-9bcb-4759-b092-b9f75ce63fef
+
+	measure 'OTIF YoY' =
+			
+			VAR OTIF_Atual = [OTIF Média]
+			VAR OTIF_Anterior = CALCULATE([OTIF Média], SAMEPERIODLASTYEAR(Dim_Calendario[Date]))
+			RETURN
+			    DIVIDE(OTIF_Atual - OTIF_Anterior, OTIF_Anterior)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: cf8daccf-7ff9-408b-80f3-daa13bf9aeb7
+
+	measure 'OTIF Antes do Evento' =
+			
+			VAR DataEvento = SELECTEDVALUE(Dim_Eventos[Data_Evento])
+			VAR Janela = SELECTEDVALUE(Dim_Eventos[Janela_Antes_Meses], 3)
+			RETURN
+			CALCULATE(
+			    [OTIF Média],
+			    DATESINPERIOD(Dim_Calendario[Date], EDATE(DataEvento,-1), -Janela, MONTH)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 9ab0b184-74c5-451f-a71c-c0c4b6a85429
+
+	measure 'OTIF Depois do Evento' =
+			
+			VAR DataEvento = SELECTEDVALUE(Dim_Eventos[Data_Evento])
+			RETURN
+			CALCULATE(
+			    [OTIF Média],
+			    DATESINPERIOD(Dim_Calendario[Date], DataEvento, 3, MONTH)
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 20d0e5ea-5e57-4529-aa8c-c1c590201236
+
+	measure 'Impacto do Evento %' =
+			
+			DIVIDE([OTIF Depois do Evento] - [OTIF Antes do Evento], [OTIF Antes do Evento])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3be4f6df-5b09-4f6c-a203-58dafd2b174c
+
+	measure 'Custo Realizado (Base3)' = SUM(SerieTemporal[Custo_Frete_Realizado])
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: df6c2ac1-dd9d-42c9-b49b-ddbf346971da
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Custo Planejado (Base3)' = SUM(SerieTemporal[Custo_Frete_Planejado])
+		formatString: 0
+		lineageTag: 1f543861-25a6-406a-b5ee-f0d057008cda
+
+	measure 'Peso Total (Base3)' = SUM(SerieTemporal[Peso_Total_Ton])
+		formatString: 0
+		lineageTag: 9f1c5dae-1752-45f0-a653-39d3e5f99b10
+
+	measure 'CO2 Total (Base3)' = SUM(SerieTemporal[Emissao_CO2_Total_kg])
+		formatString: 0
+		lineageTag: 45cd38dd-b523-4df5-9b39-ac00fe0611d9
+
+	measure 'CO2 por Ton (Base3)' = DIVIDE([CO2 Total (Base3)], [Peso Total (Base3)])
+		formatString: ##" kg/ton"
+		lineageTag: f8648045-f786-4f5d-9900-fff54ffbff70
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Media Movel 6M Custo' =
+			
+			AVERAGEX(
+			    DATESINPERIOD(Dim_Calendario[Date], LASTDATE(Dim_Calendario[Date]), -6, MONTH),
+			    [Custo Realizado (Base3)]
+			)
+		lineageTag: 32589eeb-5323-4533-8286-f7960d5859a1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Custo Total Periodo' = CALCULATE([Custo Realizado (Base3)], ALL(Dim_Calendario))
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 8a35f412-22ea-4a48-9af9-cac745b688c8
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Var Custo' =
+			
+			DIVIDE([Custo Realizado (Base3)] - [Custo Planejado (Base3)], [Custo Planejado (Base3)])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: ac56303e-da63-4d65-a61b-50d073a97b19
+
+	measure 'Custo Realizado Ultimo Mes' =
+			
+			CALCULATE(
+			    [Custo Realizado (Base3)],
+			    FILTER(ALL(SerieTemporal), SerieTemporal[Mes_Ano] = [Ultima Data Com Dado (Base3)])
+			)
+		lineageTag: 599931c0-ba3d-43a3-a272-c621f90e89b0
+
+	measure 'Ultima Data Com Dado (Base3)' =
+			
+			CALCULATE(MAX(SerieTemporal[Mes_Ano]), ALL(SerieTemporal))
+		formatString: General Date
+		lineageTag: 847ca1f9-3663-4e7f-9780-b857e07149ae
+
+	measure Medida
+		lineageTag: a946436b-bc9d-41e4-a37f-50833631966b
+
+		annotation 43dbc3e8-3a1c-4b6f-9923-b49ff7d6691c = True
+
+	measure 'Custo Realizado Mes Anterior' =
+			
+			CALCULATE(
+			    [Custo Realizado (Base3)],
+			    FILTER(ALL(SerieTemporal), SerieTemporal[Mes_Ano] = EDATE([Ultima Data Com Dado (Base3)], -1))
+			)
+		formatString: 0
+		lineageTag: dc2d4ea2-65c6-45b6-8b8f-ce47d05f54ce
+
+	measure 'Var Custo MoM (Card)' =
+			
+			DIVIDE(
+			    [Custo Realizado Ultimo Mes] - [Custo Realizado Mes Anterior],
+			    [Custo Realizado Mes Anterior]
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 4e581194-6257-42f4-bf84-90342eb5a853
+
+	measure 'Custo Realizado Mesmo Mes Ano Anterior' =
+			
+			CALCULATE(
+			    [Custo Realizado (Base3)],
+			    FILTER(ALL(SerieTemporal), SerieTemporal[Mes_Ano] = EDATE([Ultima Data Com Dado (Base3)], -12))
+			)
+		formatString: 0
+		lineageTag: 892ff5fe-e910-4609-a25d-2fe783cfec2a
+
+	measure 'Var Custo YoY (Card)' =
+			
+			DIVIDE(
+			    [Custo Realizado Ultimo Mes] - [Custo Realizado Mesmo Mes Ano Anterior],
+			    [Custo Realizado Mesmo Mes Ano Anterior]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 005abc89-e4ed-40c2-9cec-307c1b44362a
+
+	column 'Coluna 1'
+		dataType: string
+		isHidden
+		lineageTag: ad41138b-3f21-49bd-8292-31419615b9e8
+		summarizeBy: none
+		sourceColumn: Coluna 1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 465.33501033244215,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 394.70451332945629,
+            "y": 0
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "1f3e8266-100a-427b-bb1b-96d328da34cd",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 948.08632944033252,
+            "y": 0
+          },
+          "nodeIndex": "dPlanoContas",
+          "nodeLineageTag": "5f20c039-6c1a-4127-963b-0397663d138c",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 696.66293499394158,
+            "y": 600.60829445016952
+          },
+          "nodeIndex": "dUnidades",
+          "nodeLineageTag": "0ce42eee-af8b-4359-a6f6-8db1c6742fdf",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 802.6707750788969,
+            "y": 254.81893875615657
+          },
+          "nodeIndex": "fFinanceiro",
+          "nodeLineageTag": "039da7c2-c062-4c71-aae1-6c7aad44f7df",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 439.81995132080397,
+            "y": 285.88820033332667
+          },
+          "nodeIndex": "fOrcamento",
+          "nodeLineageTag": "2837c88a-6478-49c9-921c-120893f29d3d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1236.5370732297997,
+            "y": 272.77350124997452
+          },
+          "nodeIndex": "Medidas",
+          "nodeLineageTag": "fe845302-1322-40b9-8914-283f307f849f",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 79.553182037699955,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

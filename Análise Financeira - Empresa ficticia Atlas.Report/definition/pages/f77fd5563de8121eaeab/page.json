@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "f77fd5563de8121eaeab",
+  "displayName": "Dashboard principal",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8dbeaa78716652db72ea",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Saldo Liquido Mensal"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "f8bb05de7d60bf2cdd8d",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "84b63bc25c1128eacec8",
+        "boundFilter": "8dbeaa78716652db72ea",
+        "fieldExpr": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Saldo Liquido Mensal"
+          }
+        }
+      }
+    ]
+  }
+}

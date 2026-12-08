@@ -1,0 +1,41 @@
+table dUnidades
+	lineageTag: 0ce42eee-af8b-4359-a6f6-8db1c6742fdf
+
+	column ID_Unidade
+		dataType: int64
+		formatString: 0
+		lineageTag: d76f5cdf-b0d1-4543-9720-72558b64318e
+		summarizeBy: none
+		sourceColumn: ID_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Unidade
+		dataType: string
+		lineageTag: 70a13256-241a-4e33-9f1a-084428e378d8
+		summarizeBy: none
+		sourceColumn: Nome_Unidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regiao
+		dataType: string
+		lineageTag: 69dd2793-15a7-4179-9ebc-18f2e47a90e6
+		summarizeBy: none
+		sourceColumn: Regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dUnidades = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\micha\Downloads\Base_Financeira_Atlas.xlsx"), null, true),
+				    dUnidades_Sheet = Fonte{[Item="dUnidades",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(dUnidades_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"ID_Unidade", Int64.Type}, {"Nome_Unidade", type text}, {"Regiao", type text}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

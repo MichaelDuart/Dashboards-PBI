@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Análise Financeira - Empresa ficticia Atlas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "589298bb-2817-4507-b25b-35ae058342d4"
+  }
+}

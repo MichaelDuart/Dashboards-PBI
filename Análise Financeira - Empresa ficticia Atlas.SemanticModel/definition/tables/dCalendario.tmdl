@@ -1,0 +1,69 @@
+table dCalendario
+	lineageTag: 1f3e8266-100a-427b-bb1b-96d328da34cd
+	dataCategory: Time
+
+	column Data
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: b2d3267e-17a0-4a2b-99db-c5284b409e6a
+		summarizeBy: none
+		sourceColumn: Data
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Ano
+		dataType: int64
+		formatString: 0
+		lineageTag: d3d7324c-47c5-495c-a918-d52fbaee325e
+		summarizeBy: sum
+		sourceColumn: Ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ab4ffb6-aa5d-4b52-82db-06cf00605cc2
+		summarizeBy: sum
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Nome_Mes
+		dataType: string
+		lineageTag: 1efb39b5-aa37-4b05-accb-8badaea4f868
+		summarizeBy: none
+		sourceColumn: Nome_Mes
+		sortByColumn: Mes
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		dataType: int64
+		formatString: 0
+		lineageTag: b2bc04bb-1914-4397-8956-18306788caac
+		summarizeBy: sum
+		sourceColumn: Trimestre
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\micha\Downloads\Base_Financeira_Atlas.xlsx"), null, true),
+				    dCalendario_Sheet = Fonte{[Item="dCalendario",Kind="Sheet"]}[Data],
+				    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(dCalendario_Sheet, [PromoteAllScalars=true]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"Data", Int64.Type}, {"Ano", Int64.Type}, {"Mes", Int64.Type}, {"Nome_Mes", type text}, {"Trimestre", Int64.Type}})
+				in
+				    #"Tipo Alterado"
+
+	annotation PBI_ResultType = Table
+

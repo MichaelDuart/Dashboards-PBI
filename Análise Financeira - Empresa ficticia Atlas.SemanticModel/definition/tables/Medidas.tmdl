@@ -1,0 +1,153 @@
+table Medidas
+	lineageTag: fe845302-1322-40b9-8914-283f307f849f
+
+	measure 'Total Realizado' = SUM(fFinanceiro[Valor_Realizado])
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: bbf6689c-8203-4e04-9929-a0864dda19c2
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Total Orçado' = SUM(fOrcamento[Valor_Orcado])
+		lineageTag: d6d0232f-96b2-4393-94fb-889fa7ebf0ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Desvio Absoluto' = [Total Realizado] - [Total Orçado]
+		lineageTag: e689cbcf-955d-4945-927a-6e065629b4e0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Desvio Orcamento' = ```
+			
+			DIVIDE(
+			    [Desvio Absoluto],
+			    ABS([Total Orçado]), 
+			    0
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e7f98d34-659c-4f63-9f6e-e3c6e8681887
+
+	measure 'Receita Total' =
+			
+			CALCULATE(
+			    [Total Realizado],
+			    dPlanoContas[Categoria] = "Receita"
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1a72bdd5-c680-4c81-afd2-71127df615e7
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Custos Totais' =
+			
+			CALCULATE(
+			    ABS([Total Realizado]),
+			    dPlanoContas[Fluxo] = "Saída"
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: b9b67b85-aef5-4c7e-9462-47b3477e0b71
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'MM 6M Receita' =
+			
+			VAR DataFim = MAX(dCalendario[Data])
+			VAR DataIni = EDATE(DataFim, -5)
+			VAR AnoMesIni = YEAR(DataIni) * 100 + MONTH(DataIni)
+			VAR AnoMesFim = YEAR(DataFim) * 100 + MONTH(DataFim)
+			RETURN
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            SUMMARIZE(dCalendario, dCalendario[Ano], dCalendario[Mes]),
+			            VAR AnoMesAtual = dCalendario[Ano] * 100 + dCalendario[Mes]
+			            RETURN AnoMesAtual >= AnoMesIni && AnoMesAtual <= AnoMesFim
+			        ),
+			        [Receita Total]
+			    ),
+			    REMOVEFILTERS(dCalendario)
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 919cf6f1-2294-45c2-ac9e-8584c5992f5f
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'MM 6M Gastos Totais' =
+			
+			VAR DataFim = MAX(dCalendario[Data])
+			VAR DataIni = EDATE(DataFim, -5)
+			VAR AnoMesIni = YEAR(DataIni) * 100 + MONTH(DataIni)
+			VAR AnoMesFim = YEAR(DataFim) * 100 + MONTH(DataFim)
+			RETURN
+			CALCULATE(
+			    AVERAGEX(
+			        FILTER(
+			            SUMMARIZE(dCalendario, dCalendario[Ano], dCalendario[Mes]),
+			            VAR AnoMesAtual = dCalendario[Ano] * 100 + dCalendario[Mes]
+			            RETURN AnoMesAtual >= AnoMesIni && AnoMesAtual <= AnoMesFim
+			        ),
+			        [Custos Totais]
+			    ),
+			    REMOVEFILTERS(dCalendario)
+			)
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 1f534806-ce6f-4dda-86be-dfc07230572e
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Saldo Liquido Mensal' =
+			
+			[Receita Total] - [Custos Totais]
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 001f3b3f-a2a8-4b3c-ad8e-df17b3925e08
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Lucro Bruto' = ```
+			
+			[Receita Total] - 
+			CALCULATE(
+			    ABS(SUM(fFinanceiro[Valor_Realizado])),
+			    dPlanoContas[Categoria] = "CPV"
+			)
+			```
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: e7689b89-873c-452f-a3e0-e63b825bf011
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	measure 'Margem Bruta %' =
+			
+			DIVIDE([Lucro Bruto], [Receita Total], 0)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 9168c5f5-f754-46a2-9a5f-075dbade58dc
+
+	measure '% Superacao Meta Lucro' =
+			
+			DIVIDE(
+			    [Saldo Liquido Mensal] - [Total Orçado],
+			    ABS([Total Orçado]),
+			    0
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 0f079ef3-7d30-4095-8d67-ee9f74828612
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 306b8c06-b730-4bd6-be07-b112e1eced54
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Medidas = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 9881941968c2432da1cf022e3149586e
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,179 @@
+table SerieTemporal
+	lineageTag: 4cb3ca03-423b-4378-9b94-779ccf15b37a
+
+	column Mes_Ano
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aef054f4-9558-4695-931d-da895a3a383e
+		summarizeBy: none
+		sourceColumn: Mes_Ano
+
+		variation Variation
+			isDefault
+			relationship: df5b3559-7031-4861-8ccd-75f7e6bd1c17
+			defaultHierarchy: LocalDateTable_e060e667-43ec-4d0f-9e25-c6427b64e59a.'Hierarquia de datas'
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Total_Cargas
+		dataType: int64
+		formatString: 0
+		lineageTag: 59af36c8-8c35-4a84-b546-262ceeaa0510
+		summarizeBy: sum
+		sourceColumn: Total_Cargas
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OTIF_%
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b91489b8-5468-44b2-b365-0c1a45a38ff3
+		summarizeBy: sum
+		sourceColumn: OTIF_%
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Taxa_Avaria_%
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 87b2f026-9cc3-4355-8c30-5cfa8ce324d9
+		summarizeBy: sum
+		sourceColumn: Taxa_Avaria_%
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custo_Frete_Planejado
+		dataType: int64
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 50a182c9-391c-43b3-8689-7c7af8da2348
+		summarizeBy: sum
+		sourceColumn: Custo_Frete_Planejado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Custo_Frete_Realizado
+		dataType: int64
+		formatString: "R$"\ #,0;-"R$"\ #,0;"R$"\ #,0
+		lineageTag: 2eb89d2f-1117-4462-85d0-8cf6e7ffa80c
+		summarizeBy: sum
+		sourceColumn: Custo_Frete_Realizado
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column Peso_Total_Ton
+		dataType: int64
+		formatString: ##" Tons"
+		lineageTag: 31356f22-b096-4772-8f27-242f3933418b
+		summarizeBy: sum
+		sourceColumn: Peso_Total_Ton
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Emissao_CO2_Total_kg
+		dataType: int64
+		formatString: #,###,##" Kgs"
+		lineageTag: 9e4b4b21-e520-421a-9cfc-807b4f992e55
+		summarizeBy: sum
+		sourceColumn: Emissao_CO2_Total_kg
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Marco_Evento
+		dataType: string
+		lineageTag: 674c8919-3c6d-4728-8dc8-0c26fc4bfe96
+		summarizeBy: none
+		sourceColumn: Marco_Evento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Var_Custo_%
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 36bd70b3-d674-404d-bc9e-9ecc0614acf6
+		summarizeBy: sum
+		sourceColumn: Var_Custo_%
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Custo_Ton
+		dataType: double
+		formatString: "R$"\ #,0.00;-"R$"\ #,0.00;"R$"\ #,0.00
+		lineageTag: 5de6457c-b35f-4f74-9b3b-84d0d8d9be3c
+		summarizeBy: sum
+		sourceColumn: Custo_Ton
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"pt-BR"}
+
+	column CO2_por_Ton
+		dataType: double
+		formatString: ##.##
+		lineageTag: d29c569b-54c9-42ca-a1f0-f0cb4c155676
+		summarizeBy: sum
+		sourceColumn: CO2_por_Ton
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Meta_OTIF
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0541835c-c3e4-4034-870f-87fb26172e08
+		summarizeBy: sum
+		sourceColumn: Meta_OTIF
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition SerieTemporal = m
+		mode: import
+		source =
+				let
+				    Fonte = Excel.Workbook(File.Contents("C:\Users\micha\Documents\Coisas do Michael\02 - Estudos\Power BI\Base de dados\base3_storytelling_mensal (1).xlsx"), null, true),
+				    SerieTemporal_Table = Fonte{[Item="SerieTemporal",Kind="Table"]}[Data],
+				    #"Tipo Alterado" = Table.TransformColumnTypes(SerieTemporal_Table,{{"Mes_Ano", Int64.Type}, {"Total_Cargas", Int64.Type}, {"OTIF_%", type number}, {"Taxa_Avaria_%", type number}, {"Custo_Frete_Planejado", Int64.Type}, {"Custo_Frete_Realizado", Int64.Type}, {"Peso_Total_Ton", Int64.Type}, {"Emissao_CO2_Total_kg", Int64.Type}, {"Marco_Evento", type text}, {"Var_Custo_%", type number}, {"Custo_Ton", type number}, {"CO2_por_Ton", type number}, {"Evento_Marker", type any}, {"Meta_OTIF", type number}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Evento_Marker"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

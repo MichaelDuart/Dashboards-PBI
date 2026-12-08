@@ -1,0 +1,24 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dCalendario","dPlanoContas","dUnidades","fFinanceiro","fOrcamento"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dCalendario
+ref table dPlanoContas
+ref table dUnidades
+ref table fFinanceiro
+ref table fOrcamento
+ref table Medidas
+
+ref cultureInfo pt-BR
+

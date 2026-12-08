@@ -1,0 +1,24 @@
+relationship AutoDetected_f2b06942-fd5b-45ca-9233-44e84e4e0b6e
+	fromColumn: fOrcamento.Data
+	toColumn: dCalendario.Data
+
+relationship AutoDetected_4c5abb53-eba3-489b-85d8-1ca51d1c257f
+	fromColumn: fFinanceiro.ID_Conta
+	toColumn: dPlanoContas.ID_Conta
+
+relationship AutoDetected_623b07c9-157e-42be-b91d-1a272aa5fb48
+	fromColumn: fOrcamento.ID_Conta
+	toColumn: dPlanoContas.ID_Conta
+
+relationship AutoDetected_484b87ef-9fff-4632-8cbd-50427e28d6b7
+	fromColumn: fFinanceiro.ID_Unidade
+	toColumn: dUnidades.ID_Unidade
+
+relationship AutoDetected_78504901-fe9f-4c2e-bf6d-c5632228154a
+	fromColumn: fOrcamento.ID_Unidade
+	toColumn: dUnidades.ID_Unidade
+
+relationship 3fedff83-b0a2-caa8-97cc-3dcba852ac62
+	fromColumn: fFinanceiro.Data_Transacao
+	toColumn: dCalendario.Data
+

@@ -1,0 +1,26 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["SerieTemporal","Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table SerieTemporal
+ref table DateTableTemplate_b68eaba3-3d7a-4aa0-bbd7-2203aac5e736
+ref table LocalDateTable_e060e667-43ec-4d0f-9e25-c6427b64e59a
+ref table Dim_Calendario
+ref table LocalDateTable_49e9d08f-d7bd-4d8e-845e-cecbe2c4f65d
+ref table Medidas
+ref table Dim_Eventos
+ref table LocalDateTable_ae0a2bf9-ce64-42a0-a91b-06561b91d145
+
+ref cultureInfo pt-BR
+

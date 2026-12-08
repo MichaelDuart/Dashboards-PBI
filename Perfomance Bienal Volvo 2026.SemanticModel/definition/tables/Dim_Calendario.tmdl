@@ -1,0 +1,87 @@
+table Dim_Calendario
+	lineageTag: 257dcbc1-13ee-4b85-b424-05be7bcc0117
+
+	column Date
+		formatString: General Date
+		lineageTag: 68858102-236b-4016-8c2f-a4bc3a005a20
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		variation Variation
+			isDefault
+			relationship: 1989e5ee-c3c6-41d7-8976-ae25c2067f3f
+			defaultHierarchy: LocalDateTable_49e9d08f-d7bd-4d8e-845e-cecbe2c4f65d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: 7f1d5a0f-32de-4937-873d-9b6e9e7d6f7d
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: 572a1a6a-5fbe-463d-b773-75e4e4579195
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: MesNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNum
+		formatString: 0
+		lineageTag: 85500c07-0ff8-4a4b-8729-9c1c3ea0c2df
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [MesNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 48447ae8-6246-4496-88fb-b2dc44bc5d24
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana
+		lineageTag: 4755975f-ab87-4dcf-a789-b97e072ceece
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia_Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Ano
+		formatString: mmm/yy
+		lineageTag: 63dc1599-ee96-4b6c-96d7-056b8b1de1aa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes_Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition Dim_Calendario = calculated
+		mode: import
+		source =
+				
+				ADDCOLUMNS(
+				    CALENDAR(DATE(2024,1,1), DATE(2025,12,31)),
+				    "Ano", YEAR([Date]),
+				    "Mes", FORMAT([Date],"MMM"),
+				    "MesNum", MONTH([Date]),
+				    "Trimestre", "T" & ROUNDUP(MONTH([Date])/3,0),
+				    "Dia_Semana", FORMAT([Date],"dddd"),
+				    "Mes_Ano", DATE(YEAR([Date]), MONTH([Date]), 1)
+				)
+
+	annotation PBI_Id = 61ada76f936842e8aff3e621b219af39
+

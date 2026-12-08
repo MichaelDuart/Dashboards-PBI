@@ -1,0 +1,20 @@
+relationship df5b3559-7031-4861-8ccd-75f7e6bd1c17
+	joinOnDateBehavior: datePartOnly
+	fromColumn: SerieTemporal.Mes_Ano
+	toColumn: LocalDateTable_e060e667-43ec-4d0f-9e25-c6427b64e59a.Date
+
+relationship 1989e5ee-c3c6-41d7-8976-ae25c2067f3f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Calendario.Date
+	toColumn: LocalDateTable_49e9d08f-d7bd-4d8e-845e-cecbe2c4f65d.Date
+
+relationship 16b08f10-1dcc-5a2b-194e-99755cdc2cb0
+	crossFilteringBehavior: bothDirections
+	fromColumn: Dim_Calendario.Mes_Ano
+	toColumn: SerieTemporal.Mes_Ano
+
+relationship 60a3d244-9555-410d-a753-ec933976bf22
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Eventos.Data_Evento
+	toColumn: LocalDateTable_ae0a2bf9-ce64-42a0-a91b-06561b91d145.Date
+

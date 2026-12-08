@@ -1,0 +1,175 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "name": "6263c93e05eeb0a3c2a2",
+  "position": {
+    "x": 1026,
+    "y": 564,
+    "z": 4000,
+    "height": 198,
+    "width": 894,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "areaChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "SerieTemporal"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Mes_Ano"
+                        }
+                      },
+                      "Hierarchy": "Hierarquia de datas"
+                    }
+                  },
+                  "Level": "Ano"
+                }
+              },
+              "queryRef": "SerieTemporal.Mes_Ano.Variation.Hierarquia de datas.Ano",
+              "nativeQueryRef": "Mes_Ano Ano",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "SerieTemporal"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Mes_Ano"
+                        }
+                      },
+                      "Hierarchy": "Hierarquia de datas"
+                    }
+                  },
+                  "Level": "Trimestre"
+                }
+              },
+              "queryRef": "SerieTemporal.Mes_Ano.Variation.Hierarquia de datas.Trimestre",
+              "nativeQueryRef": "Mes_Ano Trimestre",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "SerieTemporal"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Mes_Ano"
+                        }
+                      },
+                      "Hierarchy": "Hierarquia de datas"
+                    }
+                  },
+                  "Level": "Mês"
+                }
+              },
+              "queryRef": "SerieTemporal.Mes_Ano.Variation.Hierarquia de datas.Mês",
+              "nativeQueryRef": "Mes_Ano Mês",
+              "active": true
+            },
+            {
+              "field": {
+                "HierarchyLevel": {
+                  "Expression": {
+                    "Hierarchy": {
+                      "Expression": {
+                        "PropertyVariationSource": {
+                          "Expression": {
+                            "SourceRef": {
+                              "Entity": "SerieTemporal"
+                            }
+                          },
+                          "Name": "Variation",
+                          "Property": "Mes_Ano"
+                        }
+                      },
+                      "Hierarchy": "Hierarquia de datas"
+                    }
+                  },
+                  "Level": "Dia"
+                }
+              },
+              "queryRef": "SerieTemporal.Mes_Ano.Variation.Hierarquia de datas.Dia",
+              "nativeQueryRef": "Mes_Ano Dia",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "CO2 por Ton (Base3)"
+                }
+              },
+              "queryRef": "Medidas.CO2 por Ton (Base3)",
+              "nativeQueryRef": "CO2 por Ton (Base3)"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Tendência da emissão do C02 por ton'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "31D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
